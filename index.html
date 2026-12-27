@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en" data-theme="sepia">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>In Every Language — Typographic Portrait</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Ambient subtle background -->
+    <div class="ambient-bg" aria-hidden="true"></div>
+
+    <!-- Compact top-right utility bar -->
+    <header class="floating-topbar">
+      <div class="brand-chip">
+        <span class="brand-dot"></span>
+        <span>In Every Language</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="pill-btn" id="wordsPanelBtn" title="Edit portrait words & copy LLM translation prompt">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <span>Words</span>
+        </button>
+        <button class="pill-btn" id="uploadTriggerBtn" title="Upload your own photo">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Upload Photo</span>
+        </button>
+        <button class="pill-btn" id="replayBtn" title="Replay cinematic animation (R)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <span>Replay</span>
+        </button>
+        <button class="pill-btn" id="viewModeBtn" title="Switch between 9:16 Reel and Full Canvas">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/></svg>
+          <span id="viewModeLabel">Full</span>
+        </button>
+        <button class="pill-btn primary" id="customizeBtn" title="Customize text, style & export">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Customize</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hidden file input -->
+    <input type="file" id="photoInput" accept="image/*" hidden />
+
+    <!-- Main Center Stage -->
+    <main class="stage-wrapper" id="stageWrapper">
+      <div class="reel-frame" id="reelFrame">
+        <!-- Upper visual canvas (~65%) -->
+        <section class="canvas-zone" id="canvasZone">
+          <canvas id="portraitCanvas"></canvas>
+
+          <!-- Top story caption (fades in/out by scene) -->
+          <div class="story-caption" id="storyCaption">before 2026 ends, he sent me this</div>
+
+          <!-- Center hero glow word for intro stage -->
+          <div class="hero-phrase" id="heroPhrase">I love you</div>
+
+          <!-- Soft bottom vignette blending canvas into caption area -->
+          <div class="canvas-vignette" aria-hidden="true"></div>
+
+          <!-- Hover / touch glowing ring cursor & language pill tooltip -->
+          <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+          <div class="lang-tooltip" id="langTooltip" aria-hidden="true">
+            <span class="lang-name" id="tooltipLang">Icelandic</span>
+            <span class="lang-text" id="tooltipText">Ég elska þig</span>
+          </div>
+
+          <!-- Drop overlay -->
+          <div class="drop-overlay" id="dropOverlay">
+            <div class="drop-inner">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Drop a photo to turn it into words</span>
+            </div>
+          </div>
+
+          <!-- Subtle hint pill in explore mode -->
+          <div class="explore-hint" id="exploreHint">
+            Move to reveal languages · Scroll to zoom · Drag to pan
+          </div>
+
+          <!-- Stage progress dots (clickable to jump to any stage) -->
+          <div class="stage-dots" id="stageDots" aria-label="Story stages">
+            <button data-stage="0" title="1. Type 'I love you'"></button>
+            <button data-stage="1" title="2. 60 languages"></button>
+            <button data-stage="2" title="3. Pull out"></button>
+            <button data-stage="3" title="4. Turn into photo"></button>
+            <button data-stage="4" title="5. Touch & glow"></button>
+            <button data-stage="5" title="6. Send & explore"></button>
+          </div>
+        </section>
+
+        <!-- Lower ~35% caption + fake code editor + watermark -->
+        <section class="story-zone" id="storyZone">
+          <div class="middle-caption">
+            <div id="captionLine1">he wrote “I love you” in 60 languages</div>
+            <div id="captionLine2">and it turned into me</div>
+          </div>
+
+          <div class="code-card" aria-label="Code animation card">
+            <div class="code-header">
+              <span class="code-filename" id="codeFilename">for-her.ts</span>
+              <span class="code-counter" id="codeCounter">1 “I love you”</span>
+            </div>
+            <div class="code-body" id="codeBody"></div>
+          </div>
+
+          <div class="watermark" id="watermarkText">yours forever</div>
+        </section>
+      </div>
+
+      <!-- Subtle bottom zoom bar (outside reel frame) -->
+      <div class="stage-controls" id="stageControls">
+        <button class="icon-btn" id="playPauseBtn" title="Play / Pause animation (Space)">
+          <svg id="playPauseIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        </button>
+        <div class="ctrl-divider"></div>
+        <button class="icon-btn" id="zoomOutBtn" title="Zoom out">−</button>
+        <span class="zoom-readout" id="zoomReadout">1.0×</span>
+        <button class="icon-btn" id="zoomInBtn" title="Zoom in">+</button>
+        <button class="icon-btn text-btn" id="resetZoomBtn" title="Reset view">Fit</button>
+      </div>
+    </main>
+
+    <!-- Left Column: Word List & LLM Translation Prompt -->
+    <aside class="words-drawer" id="wordsDrawer" aria-hidden="true">
+      <div class="drawer-header">
+        <h2>Portrait Words &amp; Prompt</h2>
+        <button class="icon-btn close-btn" id="closeWordsBtn" title="Close words panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="drawer-scroll">
+        <div class="control-group">
+          <div class="slider-row">
+            <label class="group-label" for="wordPoolInput">Words Used in Portrait</label>
+            <span class="slider-val" id="wordPoolCount">60 entries</span>
+          </div>
+          <p class="helper-text">
+            Enter plain words (one per line), <code>Label | Word</code> pairs, or paste a JSON array from any LLM.
+          </p>
+          <textarea
+            class="studio-input code-textarea word-pool-textarea"
+            id="wordPoolInput"
+            rows="11"
+            spellcheck="false"
+            placeholder="English | I love you&#10;Hindi | मुझे तुमसे प्यार है&#10;Japanese | 愛してる"
+          ></textarea>
+          <div class="btn-row">
+            <button class="studio-btn accent" id="applyWordsBtn" type="button">Apply Words</button>
+            <button class="studio-btn" id="resetWordsPoolBtn" type="button">Reset Default</button>
+          </div>
+          <p class="helper-text" id="wordPoolStatus"></p>
+        </div>
+
+        <div class="control-group">
+          <div class="slider-row">
+            <label class="group-label" for="llmPromptBox">LLM Translation Prompt</label>
+            <button class="mini-link-btn" id="copyPromptBtn" type="button">Copy Prompt</button>
+          </div>
+          <p class="helper-text">
+            Paste this prompt into ChatGPT, Gemini, or Claude (with your words at the bottom), then paste the output above.
+          </p>
+          <textarea
+            class="studio-input code-textarea prompt-textarea"
+            id="llmPromptBox"
+            rows="9"
+            readonly
+          ></textarea>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Collapsible Customization Studio Drawer -->
+    <aside class="studio-drawer" id="studioDrawer" aria-hidden="true">
+      <div class="drawer-header">
+        <h2>Customize &amp; Export</h2>
+        <button class="icon-btn close-btn" id="closeDrawerBtn" title="Close panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="drawer-scroll">
+        <!-- Photo -->
+        <div class="control-group">
+          <label class="group-label">Portrait Photo</label>
+          <div class="btn-row">
+            <button class="studio-btn accent" id="drawerUploadBtn">Choose Photo</button>
+            <button class="studio-btn" id="resetPhotoBtn">Sample</button>
+          </div>
+          <p class="helper-text">Processed 100% locally in your browser — never uploaded anywhere.</p>
+        </div>
+
+        <!-- Theme Palette -->
+        <div class="control-group">
+          <label class="group-label">Color Mood</label>
+          <div class="swatch-grid" id="themeSwatches">
+            <button class="swatch active" data-theme="sepia">
+              <span class="swatch-dot" style="background:linear-gradient(135deg,#f5d7a3,#8a5a32,#120b07)"></span>
+              <span>Sepia</span>
+            </button>
+            <button class="swatch" data-theme="rose">
+              <span class="swatch-dot" style="background:linear-gradient(135deg,#f9d5d3,#a55c65,#14090c)"></span>
+              <span>Rose Gold</span>
+            </button>
+            <button class="swatch" data-theme="moon">
+              <span class="swatch-dot" style="background:linear-gradient(135deg,#e5ecf5,#788ca8,#090c12)"></span>
+              <span>Moonlight</span>
+            </button>
+            <button class="swatch" data-theme="emerald">
+              <span class="swatch-dot" style="background:linear-gradient(135deg,#d6f2df,#4f8a6e,#07100c)"></span>
+              <span>Emerald</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Phrase Mode -->
+        <div class="control-group">
+          <label class="group-label">Words</label>
+          <select class="studio-input" id="phraseModeSelect">
+            <option value="60lang">60 languages (“I love you”)</option>
+            <option value="custom">Custom phrase repeated</option>
+          </select>
+          <input class="studio-input mt-8 hidden" id="customPhraseInput" type="text" value="I love you" placeholder="Enter your phrase…" maxlength="48" />
+        </div>
+
+        <!-- Copy Customization -->
+        <div class="control-group">
+          <label class="group-label">Captions &amp; Code Card</label>
+          <textarea class="studio-input mini-textarea" id="introInput" rows="2" placeholder="Opening italic line (Enter for 2 lines)">before 2026 ends,
+he sent me this</textarea>
+          <input class="studio-input mt-8" id="heroInput" type="text" value="I love you" placeholder="Opening center glow text" />
+          <input class="studio-input mt-8" id="story1Input" type="text" value="one love," placeholder="Stage 2 top caption" />
+          <input class="studio-input mt-8" id="story2Input" type="text" value="one love, every language" placeholder="Stage 3 top caption" />
+          <input class="studio-input mt-8" id="story3Input" type="text" value="until it became you" placeholder="Stage 4 reveal caption" />
+          <input class="studio-input mt-8" id="cap1Input" type="text" value="he wrote “I love you” in 60 languages" placeholder="Subtitle line 1" />
+          <input class="studio-input mt-8" id="cap2Input" type="text" value="and it turned into me" placeholder="Subtitle line 2" />
+          <div class="two-col mt-8">
+            <input class="studio-input" id="filenameInput" type="text" value="for-her.ts" placeholder="for-her.ts" />
+            <input class="studio-input" id="watermarkInput" type="text" value="yours forever" placeholder="Watermark" />
+          </div>
+          <div class="slider-row mt-8">
+            <span style="font-size:11px;color:var(--ink-muted);">Code lines (.ts) — one per line</span>
+            <button class="mini-link-btn" id="resetCodeBtn" type="button">Reset</button>
+          </div>
+          <textarea class="studio-input code-textarea" id="codeLinesInput" rows="6" spellcheck="false" placeholder="Line 1&#10;Line 2&#10;Line 3&#10;Line 4&#10;Line 5&#10;Line 6"></textarea>
+        </div>
+
+        <!-- Sliders -->
+        <div class="control-group">
+          <label class="group-label">Typographic Tuning</label>
+          <div class="slider-row">
+            <span>Contrast</span>
+            <span class="slider-val" id="contrastVal">1.35</span>
+          </div>
+          <input type="range" id="contrastSlider" min="0.8" max="2.2" step="0.05" value="1.35" />
+
+          <div class="slider-row mt-8">
+            <span>Brightness</span>
+            <span class="slider-val" id="brightnessVal">1.08</span>
+          </div>
+          <input type="range" id="brightnessSlider" min="0.7" max="1.6" step="0.02" value="1.08" />
+
+          <div class="slider-row mt-8">
+            <span>Glow Strength</span>
+            <span class="slider-val" id="glowVal">0.80</span>
+          </div>
+          <input type="range" id="glowSlider" min="0" max="1.4" step="0.05" value="0.80" />
+
+          <div class="slider-row mt-8">
+            <span>Number of Words</span>
+            <span class="slider-val" id="wordCountVal">13,731</span>
+          </div>
+          <input type="range" id="wordCountSlider" min="800" max="24000" step="200" value="13500" />
+          <p class="helper-text" style="margin-top:-2px;">Fewer words = larger text size</p>
+        </div>
+
+        <!-- Export -->
+        <div class="control-group">
+          <label class="group-label">Export &amp; Share</label>
+          <div class="export-stack">
+            <button class="studio-btn accent" id="exportPngBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>Download High-Res PNG</span>
+            </button>
+            <button class="studio-btn" id="recordVideoBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>
+              <span id="recordVideoLabel">Record 9:16 Video (.webm)</span>
+            </button>
+            <button class="studio-btn" id="exportHtmlBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              <span>Download Gift Link (.html)</span>
+            </button>
+          </div>
+          <p class="helper-text" id="exportStatus"></p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Recording badge -->
+    <div class="recording-badge hidden" id="recordingBadge">
+      <span class="rec-dot"></span>
+      <span id="recordingText">Recording 9:16 video…</span>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="languages.js?v=4"></script>
+  <script src="sample-portrait.js?v=4"></script>
+  <script src="engine.js?v=4"></script>
+  <script src="app.js?v=4"></script>
+</body>
+</html>
